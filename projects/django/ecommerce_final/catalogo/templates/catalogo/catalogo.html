@@ -1,0 +1,42 @@
+{% extends 'catalogo/base.html' %}
+{% load clp_tags %}
+{% block title %}Catálogo - E-Commerce{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Catálogo de Productos</h2>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="list-group">
+            <a href="{% url 'catalogo' %}" class="list-group-item list-group-item-action {% if not categoria_activa %}active{% endif %}">Todas las categorías</a>
+            {% for cat in categorias %}
+            <a href="{% url 'catalogo' %}?categoria={{ cat.id }}" class="list-group-item list-group-item-action {% if categoria_activa == cat.id %}active{% endif %}">{{ cat.nombre }}</a>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="row g-4">
+            {% for producto in productos %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ producto.nombre }}</h5>
+                        <p class="card-text text-muted small">{{ producto.descripcion|truncatewords:15 }}</p>
+                        <p class="card-text fw-bold text-primary fs-5">{{ producto.precio|clp }}</p>
+                        <p class="text-muted small">Stock: {{ producto.stock }}</p>
+                        <div class="mt-auto d-flex gap-2">
+                            <a href="{% url 'detalle_producto' producto.pk %}" class="btn btn-outline-secondary btn-sm flex-fill">Detalle</a>
+                            <a href="{% url 'agregar_al_carrito' producto.pk %}" class="btn btn-primary btn-sm flex-fill">
+                                <i class="bi bi-cart-plus"></i> Agregar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">No hay productos en esta categoría.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

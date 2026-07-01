@@ -1,0 +1,56 @@
+{% extends 'catalogo/base.html' %}
+{% load clp_tags %}
+{% block title %}Pedido #{{ pedido.id }} - E-Commerce{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Pedido #{{ pedido.id }}</h2>
+        <p class="text-muted mb-1">Fecha: {{ pedido.fecha|date:"d/m/Y H:i" }}</p>
+        <p class="mb-0">
+            Estado:
+            <span class="badge {% if pedido.estado == 'COMPLETADO' %}bg-success{% elif pedido.estado == 'CANCELADO' %}bg-danger{% else %}bg-warning{% endif %}">
+                {{ pedido.get_estado_display }}
+            </span>
+        </p>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th class="text-center">Precio Unitario</th>
+                <th class="text-center">Cantidad</th>
+                <th class="text-end">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for detalle in pedido.detalles.all %}
+            <tr>
+                <td>{{ detalle.producto.nombre }}</td>
+                <td class="text-center">{{ detalle.precio_unitario|clp }}</td>
+                <td class="text-center">{{ detalle.cantidad }}</td>
+                <td class="text-end fw-bold">{{ detalle.subtotal|clp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="table-secondary">
+                <td colspan="3" class="text-end fw-bold fs-5">Total:</td>
+                <td class="text-end fw-bold fs-5">{{ pedido.total|clp }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="d-flex gap-2 mt-3">
+    <a href="{% url 'historial' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left"></i> Volver a mis pedidos
+    </a>
+    <a href="{% url 'catalogo' %}" class="btn btn-primary">
+        <i class="bi bi-cart"></i> Seguir comprando
+    </a>
+</div>
+{% endblock %}
