@@ -8,7 +8,7 @@
 <div class="row mb-4">
     <div class="col-md-3">
         <div class="list-group">
-            <a href="{% url 'catalogo' %}" class="list-group-item list-group-item-action {% if not categoria_activa %}active{% endif %}">Todas las categorías</a>
+            <a href="{% url 'catalogo' %}" class="list-group-item list-group-item-action {% if not categoria_activa %}active{% endif %}">Todos los productos</a>
             {% for cat in categorias %}
             <a href="{% url 'catalogo' %}?categoria={{ cat.id }}" class="list-group-item list-group-item-action {% if categoria_activa == cat.id %}active{% endif %}">{{ cat.nombre }}</a>
             {% endfor %}
