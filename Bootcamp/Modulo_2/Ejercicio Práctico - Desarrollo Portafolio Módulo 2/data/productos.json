@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "nombre": "Limpieza Profunda de Equipo",
+    "precio": 30000,
+    "imagen": "assets/img/Limpieza profunda de equipo.png",
+    "descripcion": "Servicio completo de limpieza física de tu equipo. Removemos polvo, restos térmicos y optimizamos ventilación.",
+    "especificaciones": {
+      "duracion": "1-2 horas",
+      "incluye": "Limpieza interna y externa",
+      "garantia": "30 días",
+      "herramientas": "Profesionales y certificadas"
+    }
+  },
+  {
+    "id": 2,
+    "nombre": "Formateo e Instalación de SO",
+    "precio": 45000,
+    "imagen": "assets/img/Formateo e Instalación de SO.png",
+    "descripcion": "Formateo completo de tu disco duro e instalación de Windows/Linux. Incluye drivers y software básico.",
+    "especificaciones": {
+      "duracion": "2-3 horas",
+      "incluye": "Instalación de SO + drivers + antivirus",
+      "backup": "Respaldo de datos opcional",
+      "soporte": "Soporte técnico 1 semana"
+    }
+  },
+  {
+    "id": 3,
+    "nombre": "Instalación de Antivirus",
+    "precio": 20000,
+    "imagen": "assets/img/Instalación de Antivirus.png",
+    "descripcion": "Instalación y configuración de antivirus profesional. Escaneo profundo y eliminación de amenazas existentes.",
+    "especificaciones": {
+      "duracion": "45 minutos",
+      "incluye": "Antivirus + protección en tiempo real",
+      "licencia": "1 año de protección",
+      "monitoreo": "Soporte técnico incluido"
+    }
+  },
+  {
+    "id": 4,
+    "nombre": "Recuperación de Datos",
+    "precio": 120000,
+    "imagen": "assets/img/Recuperación de Datos.png",
+    "descripcion": "Recuperación profesional de datos perdidos o dañados. Hasta 1TB de datos, con diagnóstico gratuito.",
+    "especificaciones": {
+      "duracion": "2-5 días hábiles",
+      "cobertura": "Hasta 1TB de datos",
+      "garantia": "Éxito en 95% de casos",
+      "confidencialidad": "Certificado de destrucción de datos"
+    }
+  },
+  {
+    "id": 5,
+    "nombre": "Mantenimiento Preventivo Anual",
+    "precio": 100000,
+    "imagen": "assets/img/Mantenimiento Preventivo Anual.png",
+    "descripcion": "Plan integral de mantenimiento preventivo. Incluye limpieza, optimización y actualizaciones de seguridad.",
+    "especificaciones": {
+      "frecuencia": "Cada 3 meses",
+      "incluye": "4 visitas/revisiones al año",
+      "cobertura": "Diagnóstico + limpieza + optimización",
+      "descuento": "10% en servicios adicionales"
+    }
+  },
+  {
+    "id": 6,
+    "nombre": "Instalación de Hardware",
+    "precio": 35000,
+    "imagen": "assets/img/Instalación de Hardware.png",
+    "descripcion": "Instalación profesional de RAM, SSD, GPU o cualquier componente. Incluye drivers e integración.",
+    "especificaciones": {
+      "duracion": "1-2 horas",
+      "incluye": "Instalación + configuración + drivers",
+      "garantia": "1 año en instalación",
+      "diagnostico": "Test de rendimiento gratis"
+    }
+  }
+]

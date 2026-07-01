@@ -1,0 +1,24 @@
+{% extends 'libros/base.html' %}
+{% block titulo %}Listado{% endblock %}
+{% block contenido %}
+<h2>Libros</h2>
+{% if libros %}
+<table>
+    <tr><th>Titulo</th><th>Autor</th><th>Paginas</th><th>Disponible</th><th></th></tr>
+    {% for libro in libros %}
+    <tr>
+        <td>{{ libro.title }}</td>
+        <td>{{ libro.author }}</td>
+        <td>{{ libro.pages }}</td>
+        <td>{{ libro.available|yesno:"Si,No" }}</td>
+        <td>
+            <a href="{% url 'editar_libro' libro.id %}" class="btn btn-warning">Editar</a>
+            <a href="{% url 'eliminar_libro' libro.id %}" class="btn btn-danger">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay libros registrados.</p>
+{% endif %}
+{% endblock %}

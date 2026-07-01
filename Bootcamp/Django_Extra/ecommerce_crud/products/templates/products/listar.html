@@ -1,0 +1,27 @@
+{% extends 'products/base.html' %}
+{% block titulo %}Listado{% endblock %}
+{% block contenido %}
+<h2>Productos</h2>
+{% if products %}
+<div class="table-responsive">
+<table>
+    <tr><th>Nombre</th><th>Precio</th><th>Stock</th><th>Categoria</th><th>Creado</th><th></th></tr>
+    {% for p in products %}
+    <tr>
+        <td>{{ p.name }}</td>
+        <td>${{ p.price }}</td>
+        <td>{% if p.stock == 0 %}<span class="sin-stock">Sin stock</span>{% elif p.stock < 5 %}<span class="poco-stock">{{ p.stock }}</span>{% else %}{{ p.stock }}{% endif %}</td>
+        <td>{{ p.category.name }}</td>
+        <td>{{ p.created_at|date:"d/m/Y" }}</td>
+        <td class="acciones">
+            <a href="{% url 'products:editar' p.id %}" class="btn btn-warning btn-sm">Editar</a>
+            <a href="{% url 'products:eliminar' p.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+{% else %}
+<p>No hay productos registrados.</p>
+{% endif %}
+{% endblock %}

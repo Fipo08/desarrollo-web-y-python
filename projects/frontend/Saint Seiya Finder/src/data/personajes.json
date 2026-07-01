@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "nombre": "Seiya de Pegaso",
+    "armadura": "Pegaso (Bronce)",
+    "imagen": "https://i.pinimg.com/736x/b9/c2/38/b9c2387ce649be60c878fc1df514df43.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Shiryu de Dragón",
+    "armadura": "Dragón (Bronce)",
+    "imagen": "https://i.pinimg.com/736x/65/90/2b/65902b285224a57b090d27105a091418.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "Hyoga de Cisne",
+    "armadura": "Cisne (Bronce)",
+    "imagen": "https://i.pinimg.com/736x/8b/8f/f7/8b8ff7a086437245194288769884888b.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "Shun de Andrómeda",
+    "armadura": "Andrómeda (Bronce)",
+    "imagen": "https://i.pinimg.com/736x/79/c7/53/79c75346815487024b89148699846d74.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Ikki de Fénix",
+    "armadura": "Fénix (Bronce)",
+    "imagen": "https://i.pinimg.com/736x/42/7c/84/427c84a460e8614d03d1345571863830.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Saga de Géminis",
+    "armadura": "Géminis (Oro)",
+    "imagen": "https://i.pinimg.com/736x/7b/e1/1a/7be11a80756774c0901574468c241628.jpg"
+  }
+]

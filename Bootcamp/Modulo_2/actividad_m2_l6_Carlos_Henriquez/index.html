@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad M2 L6 - jQuery y Bootstrap</title>
+    <!-- jQuery (CDN) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap CSS y dependencias (CDN) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body class="p-4">
+    <h1 class="mb-4">Ejercicio jQuery / Bootstrap</h1>
+
+    <!-- botón que oculta/muestra la lista; tiene tooltip de Bootstrap -->
+    <button id="toggleBtn" class="btn btn-primary mb-3" data-toggle="tooltip" title="Haz clic para ocultar/mostrar la lista">Ocultar lista</button>
+
+    <!-- lista con 3 elementos en el HTML (el cuarto se añadirá mediante el botón) -->
+    <ul id="miLista" class="list-group mb-3">
+        <li class="list-group-item">Elemento 1</li>
+        <li class="list-group-item">Elemento 2</li>
+        <li class="list-group-item">Elemento 3</li>
+    </ul>
+
+    <!-- botón para añadir/quitar el cuarto elemento dinámicamente -->
+    <button id="addItem" class="btn btn-secondary mb-3">+ Añadir elemento 4</button>
+
+    <script>
+        $(function() {
+            // cambiar el color de los elementos existentes
+            $('#miLista li').css('color', 'crimson');
+
+            // control para añadir/quitar el cuarto elemento
+            let cuartoAgregado = false;
+            $('#addItem').on('click', function() {
+                if (cuartoAgregado) {
+                    $('#miLista li').last().remove();
+                    $(this).text('+ Añadir elemento 4');
+                } else {
+                    const $nuevo = $('<li class="list-group-item">Elemento 4</li>');
+                    $nuevo.css('color', 'crimson');
+                    $('#miLista').append($nuevo);
+                    $(this).text('- Quitar elemento 4');
+                }
+                cuartoAgregado = !cuartoAgregado;
+            });
+
+            // botón que oculta/mostrar la lista y cambia su propio texto
+            let listaVisible = true;
+            $('#toggleBtn').on('click', function() {
+                $('#miLista').slideToggle();
+                $(this).text(listaVisible ? 'Mostrar lista' : 'Ocultar lista');
+                listaVisible = !listaVisible;
+            });
+
+            // inicializar plugin de Bootstrap: tooltip
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+</body>
+</html>

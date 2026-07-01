@@ -1,0 +1,11 @@
+{% extends 'libros/base.html' %}
+{% block titulo %}Confirmar eliminacion{% endblock %}
+{% block contenido %}
+<h2>Eliminar libro</h2>
+<p>Estas seguro de eliminar <strong>{{ libro.title }}</strong> de <em>{{ libro.author }}</em>?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a href="{% url 'listar_libros' %}" style="margin-left:10px">Cancelar</a>
+</form>
+{% endblock %}

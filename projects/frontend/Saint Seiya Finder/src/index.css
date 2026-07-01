@@ -1,0 +1,47 @@
+/* --- Variables Globales (El Séptimo Sentido del Diseño) --- */
+:root {
+  /* Fondo oscuro "Espacio Profundo" */
+  --cosmos-bg: #0f0c29; 
+  --cosmos-gradient: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+  
+  /* Colores de texto */
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  
+  /* Acentos "Armadura Dorada" */
+  --gold-accent: #ffd700;
+  --gold-glow: rgba(255, 215, 0, 0.6);
+  
+  /* Tarjetas */
+  --card-bg: #161625;
+}
+
+/* --- Reseteo Básico --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--cosmos-gradient); /* Fondo degradado */
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Estilo para la barra de desplazamiento (Scrollbar) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0f0c29;
+}
+::-webkit-scrollbar-thumb {
+  background: #302b63;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-accent);
+}

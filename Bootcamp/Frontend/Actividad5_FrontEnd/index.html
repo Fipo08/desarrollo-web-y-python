@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de World of Warcraft</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand text-danger fw-bold" href="#">WoW Wiki</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#facciones">Facciones</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#clases">Clases</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4 flex-grow-1">
+
+        <div class="alert alert-info shadow-sm" role="alert">
+            <strong>¡Atención aventurero!</strong> Esta guía contiene información clasificada tanto de la Alianza como de la Horda.
+        </div>
+
+        <div class="p-5 mb-4 content-card rounded-3 shadow-sm">
+            <div class="container-fluid py-5">
+                <h1 class="display-5 fw-bold text-danger">¿Qué es World of Warcraft?</h1>
+                <p class="col-md-10 fs-4">World of Warcraft (WoW) es el legendario juego de rol multijugador masivo en línea (MMORPG) desarrollado por Blizzard. Los jugadores se sumergen en el vasto y épico mundo de Azeroth, asumiendo el rol de héroes que exploran paisajes fantásticos, combaten monstruos, completan misiones y se unen en hermandades para enfrentar amenazas cósmicas en mazmorras y bandas.</p>
+            </div>
+        </div>
+
+        <div class="text-center mb-5 content-card p-4 rounded-3 shadow-sm">
+            <h2 class="text-danger mb-3">Descubre tu Destino</h2>
+            
+            <img src="assets/img/wow.jpg" alt="World of Warcraft" class="img-hero mx-auto d-block rounded shadow">
+            
+            <p class="text-muted mt-2 small">
+            
+            <a href="https://worldofwarcraft.blizzard.com/es-es/" target="_blank" rel="noopener noreferrer" class="btn btn-danger mt-3 btn-lg fw-bold">¡Forja tu Leyenda!</a>
+        </div>
+
+        <div class="row gap-4 justify-content-center mb-5" id="facciones">
+            <div class="col-md-5 content-card p-4 rounded-3 shadow-sm text-center">
+                <h3 class="text-danger border-bottom pb-2">La Alianza</h3>
+                
+                <img src="assets/img/ally01.jpg" alt="La Alianza" class="img-fluid rounded shadow-sm mb-3 img-faction">
+                
+                <p class="text-start">Impulsada por la nobleza y el honor, la Alianza defiende la justicia. Sus capitales son majestuosas fortalezas de piedra y luz.</p>
+                <ul class="text-start">
+                    <li><strong>Razas:</strong> Humanos, Enanos, Elfos de la Noche, Gnomos, Draenei, Huargen.</li>
+                </ul>
+            </div>
+            
+            <div class="col-md-5 content-card p-4 rounded-3 shadow-sm text-center">
+                <h3 class="text-danger border-bottom pb-2">La Horda</h3>
+                
+                <img src="assets/img/horda01.jpg" alt="La Horda" class="img-fluid rounded shadow-sm mb-3 img-faction">
+                
+                <p class="text-start">Una fiera coalición de parias y supervivientes unidos por el valor y la necesidad de sobrevivir en un mundo hostil.</p>
+                <ul class="text-start">
+                    <li><strong>Razas:</strong> Orcos, No-muertos, Tauren, Trols, Elfos de Sangre, Goblins.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-card p-4 rounded-3 shadow-sm mb-5" id="clases">
+            <h2 class="text-danger border-bottom pb-2">Clases de Personaje</h2>
+            <p>En Azeroth, puedes elegir el camino del Tanque (protector), Sanador (soporte) o Daño (DPS). Algunas de las clases más icónicas incluyen:</p>
+            <ul>
+                <li><strong>Guerrero:</strong> Maestros del combate cuerpo a cuerpo y la ira.</li>
+                <li><strong>Mago:</strong> Lanzadores de hechizos que dominan el fuego, la escarcha y lo arcano.</li>
+                <li><strong>Pícaro:</strong> Asesinos sigilosos letales con venenos y dagas.</li>
+                <li><strong>Sacerdote:</strong> Canalizadores de la Luz Sagrada para curar, o del Vacío para destruir.</li>
+                <li><strong>Cazador:</strong> Tiradores expertos que doman bestias salvajes para luchar a su lado.</li>
+                <li><strong>Paladín:</strong> Campeones acorazados que combinan el combate físico con la magia sagrada.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer class="bg-dark text-light text-center py-4 mt-auto">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Carlos Felipe Henriquez. Todos los derechos reservados.</p>
+            <p class="small text-muted mt-1">Proyecto de desarrollo Front-End.</p>
+        </div>
+    </footer>
+
+    <!-- botón para volver al inicio -->
+    <button id="ir-arriba" class="btn btn-primary position-fixed" style="bottom:20px; right:20px;">Ir arriba</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js" defer></script>
+</body>
+</html>

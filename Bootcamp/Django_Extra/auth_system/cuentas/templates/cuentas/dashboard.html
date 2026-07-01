@@ -1,0 +1,19 @@
+{% extends "cuentas/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h2>Dashboard</h2>
+    <p>Bienvenido, {{ user.username }}.</p>
+
+    <h3>Tus datos de usuario</h3>
+    <table>
+        <tr><td><strong>ID</strong></td><td>{{ user.id }}</td></tr>
+        <tr><td><strong>Username</strong></td><td>{{ user.username }}</td></tr>
+        <tr><td><strong>Email</strong></td><td>{{ user.email }}</td></tr>
+        <tr><td><strong>Staff</strong></td><td>{{ user.is_staff }}</td></tr>
+        <tr><td><strong>Superuser</strong></td><td>{{ user.is_superuser }}</td></tr>
+        <tr><td><strong>Ultimo login</strong></td><td>{{ user.last_login }}</td></tr>
+        <tr><td><strong>Fecha de registro</strong></td><td>{{ user.date_joined }}</td></tr>
+    </table>
+{% endblock %}

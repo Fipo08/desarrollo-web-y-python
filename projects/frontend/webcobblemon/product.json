@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Rango Entrenador+",
+    "price": 4.99,
+    "category": "Rangos",
+    "img": "https://placehold.co/200x200/8a2be2/white?text=Rango",
+    "description": "Duración: 30 días. No P2W."
+  },
+  {
+    "id": 2,
+    "name": "Pase Competitivo",
+    "price": 9.99,
+    "category": "Pases",
+    "img": "https://placehold.co/200x200/ff4757/white?text=Pase",
+    "description": "Skins y cosméticos exclusivos."
+  },
+  {
+    "id": 3,
+    "name": "Efecto Estela Rayo",
+    "price": 2.50,
+    "category": "Cosméticos",
+    "img": "https://placehold.co/200x200/yellow/black?text=Efecto",
+    "description": "Partículas de rayo al caminar."
+  }
+]

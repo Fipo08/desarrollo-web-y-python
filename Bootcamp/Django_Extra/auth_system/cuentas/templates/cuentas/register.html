@@ -1,0 +1,39 @@
+{% extends "cuentas/base.html" %}
+
+{% block title %}Registrarse{% endblock %}
+
+{% block content %}
+    <h2>Crear Cuenta</h2>
+
+    {% if form.errors %}
+        <div class="error">
+            <strong>Errores:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <p style="margin-bottom:10px;">
+            <label>Nombre de usuario:</label><br>
+            {{ form.username }}
+            {% if form.username.help_text %}<small style="color:#666;">{{ form.username.help_text }}</small>{% endif %}
+        </p>
+        <p style="margin-bottom:10px;">
+            <label>Contrasena:</label><br>
+            {{ form.password1 }}
+            {% if form.password1.help_text %}<small style="color:#666;">{{ form.password1.help_text }}</small>{% endif %}
+        </p>
+        <p style="margin-bottom:10px;">
+            <label>Confirmar contrasena:</label><br>
+            {{ form.password2 }}
+        </p>
+        <button type="submit">Registrarse</button>
+    </form>
+{% endblock %}

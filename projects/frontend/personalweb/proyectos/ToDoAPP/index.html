@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do Pro | Carlos Felipe</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Script Antiflash
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header class="todo-header">
+            <button id="theme-toggle" class="theme-switch" title="Cambiar tema">🌙</button>
+            <h1>Mi Lista de Tareas</h1>
+            <div class="status-bar">
+                Tienes <span id="pending-count">0</span> pendientes
+            </div>
+        </header>
+
+        <form id="todo-form">
+            <input type="text" id="todo-input" placeholder="¿Qué haremos hoy?" required>
+            <button type="submit">Añadir</button>
+        </form>
+
+        <section class="task-section">
+            <h2>Pendientes</h2>
+            <ul id="todo-list-pending"></ul>
+        </section>
+
+        <section class="task-section">
+            <div class="section-header">
+                <h2>Completadas</h2>
+                <button id="clear-completed" class="btn-clear">Limpiar Todo</button>
+            </div>
+            <ul id="todo-list-completed"></ul>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

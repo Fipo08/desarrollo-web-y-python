@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FipoTechPro Solutions - Servicios Informáticos Profesionales</title>
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Estilos personalizados -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+  <!-- Header y Navegación -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+      <div class="container-fluid px-4">
+        <a class="navbar-brand" href="#home" onclick="mostrarHome(event)">💻 FipoTechPro Solutions</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home" onclick="mostrarHome(event)">Inicio</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#servicios" onclick="mostrarHome(event)">Catálogo</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#carrito" onclick="mostrarCarrito(event)">
+                Carrito
+                <span id="cart-count" class="badge-cart" style="display: none;">0</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contacto" onclick="mostrarHome(event)">Contacto</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Sidebar del carrito -->
+    <div id="sidebar-cart" class="cart-sidebar">
+      <h3>Mi Carrito</h3>
+      <div id="sidebar-cart-items"></div>
+      <div id="sidebar-cart-summary"></div>
+    </div>
+    <!-- SECCIÓN HOME -->
+    <div id="seccion-home" style="display: block;">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>Bienvenido a FipoTechPro Solutions</h1>
+          <p>Servicios informáticos profesionales para tu equipo</p>
+          <a href="#servicios" class="btn btn-primary-custom btn-lg">Ver Servicios</a>
+        </div>
+      </section>
+
+      <!-- Sección de Productos -->
+      <section id="servicios" class="py-5">
+        <div class="container">
+          <h2 class="text-center mb-5" style="color: #00d4ff; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px;">
+            Nuestros Servicios
+          </h2>
+          <div class="row" id="productos-container">
+            <!-- Los productos se cargarán aquí con JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de Características -->
+      <section class="py-5" style="background-color: var(--primary-color); border-top: 1px solid var(--accent-color); border-bottom: 1px solid var(--accent-color);">
+        <div class="container">
+          <div class="row">
+            <div class="col-md-4 text-center mb-4">
+              <div style="font-size: 3rem; color: #00d4ff; margin-bottom: 20px;">⚡</div>
+              <h4 style="color: #00d4ff;">Rápido y Eficiente</h4>
+              <p>Servicios ágiles sin comprometer la calidad profesional</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+              <div style="font-size: 3rem; color: #00d4ff; margin-bottom: 20px;">🛡️</div>
+              <h4 style="color: #00d4ff;">100% Garantizado</h4>
+              <p>Todos nuestros servicios incluyen garantía de satisfacción</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+              <div style="font-size: 3rem; color: #00d4ff; margin-bottom: 20px;">💬</div>
+              <h4 style="color: #00d4ff;">Soporte Continuo</h4>
+              <p>Asistencia técnica disponible cuando la necesites</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de Contacto -->
+      <section id="contacto" class="py-5">
+        <div class="container">
+          <h2 class="text-center mb-5" style="color: #00d4ff; font-size: 2.5rem; text-transform: uppercase; letter-spacing: 2px;">
+            Contáctanos
+          </h2>
+          <div class="row">
+            <div class="col-md-6 offset-md-3">
+              <div class="contact-card p-4" style="background-color: var(--card-bg); border: 1px solid var(--accent-color); border-radius: 8px; color: var(--text-light);">
+                <h4 style="color: #00d4ff; margin-bottom: 1rem;">Información de Contacto</h4>
+                <p style="margin-bottom: .25rem;"><strong style="color: #00d4ff;">Email:</strong> <a href="mailto:carlosfeliposo@gmail.com" style="color: #00d4ff; text-decoration: underline;">carlosfeliposo@gmail.com</a></p>
+                <p style="margin-bottom: .25rem;"><strong style="color: #00d4ff;">Teléfono:</strong> <a href="https://wa.me/56912345678" target="_blank" rel="noopener" style="color: #00d4ff; text-decoration: underline;">+56 9 1234 5678</a></p>
+                <p style="margin-bottom: .75rem;"><strong style="color: #00d4ff;">Ubicación:</strong> Santiago, Chile</p>
+
+                <div class="d-flex align-items-center gap-3 mt-2">
+                  <a href="https://wa.me/56912345678" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp" style="display:inline-flex; align-items:center; gap:8px; color: #00d4ff; text-decoration: none;">
+                    <!-- WhatsApp SVG -->
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M20.52 3.48A11.88 11.88 0 0012 .25C5.94.25.99 5.2.99 11.26c0 1.98.52 3.9 1.5 5.6L.24 23.75l6.99-1.82a11.93 11.93 0 005.77 1.48h.01c6.05 0 11-4.95 11-11 0-3.03-1.18-5.86-3.48-7.63z" fill="#00d4ff"/>
+                      <path d="M17.29 14.04c-.3-.15-1.77-.88-2.05-.98-.28-.1-.48-.15-.68.15-.19.3-.75.98-.92 1.18-.17.2-.34.22-.63.08-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.34.45-.51.15-.17.2-.28.3-.47.1-.19.05-.36-.02-.51-.08-.15-.68-1.64-.93-2.24-.24-.58-.49-.5-.68-.51-.17-.01-.36-.01-.55-.01-.19 0-.5.07-.76.36-.26.29-1 1.02-1 2.49 0 1.47 1.03 2.9 1.17 3.1.14.19 2.02 3.08 4.9 4.32 2.88 1.24 2.88.83 3.4.78.52-.05 1.7-.69 1.94-1.36.24-.67.24-1.25.17-1.36-.07-.11-.26-.17-.56-.31z" fill="#00203f"/>
+                    </svg>
+                    <span style="font-weight:600;">WhatsApp</span>
+                  </a>
+
+                  <a href="https://facebook.com/fipotechpro" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook" style="display:inline-flex; align-items:center; gap:8px; color: #00d4ff; text-decoration: none;">
+                    <!-- Facebook SVG -->
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <path d="M22 12.07C22 6.48 17.52 2 11.93 2 6.35 2 1.87 6.48 1.87 12.07c0 4.99 3.66 9.13 8.44 9.94v-7.04H8.38v-2.9h1.93V9.77c0-1.9 1.12-2.95 2.84-2.95.82 0 1.68.15 1.68.15v1.85h-.95c-.94 0-1.23.59-1.23 1.19v1.43h2.1l-.34 2.9h-1.76v7.04c4.78-.81 8.44-4.95 8.44-9.94z" fill="#00d4ff"/>
+                    </svg>
+                    <span style="font-weight:600;">Facebook</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>💻 FipoTechPro Solutions</h5>
+          <p>Servicios informáticos profesionales para particulares y empresas.</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Contacto</h5>
+          <p>📧 info@fipotechpro.com</p>
+          <p>📱 +56 9 1234 5678</p>
+        </div>
+        <div class="col-md-4">
+          <h5>Enlaces</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-light">Inicio</a></li>
+            <li><a href="#servicios" class="text-light">Catálogo</a></li>
+            <li><a href="carrito.html" class="text-light">Carrito</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <div class="text-center">
+        <p>&copy; 2024 FipoTechPro Solutions. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Script personalizado -->
+  <script src="./assets/js/script.js"></script>
+</body>
+</html>

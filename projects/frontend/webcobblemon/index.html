@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PokeCraft | Cobblemon Competitivo</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="nav-logo">POKE<span>WEA</span></a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#store">Tienda</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="https://discord.gg/TU_LINK" target="_blank" class="btn-discord-nav">
+                    <i class="fab fa-discord"></i> Discord
+                </a>
+                
+                <div id="cart-icon-nav" onclick="toggleCart()">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <span class="badge">LATAM • NO-PREMIUM</span>
+            <h1>COBBLEMON <span class="gradient-text">COMPETITIVO</span></h1>
+            <p>Únete a la arena definitiva. Sin Pay-To-Win, solo pura estrategia.</p>
+            
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="copyIP()">
+                    <i class="fas fa-gamepad"></i> MC.POKEWEA.LACASADELDYLAN
+                </button>
+                <button class="btn btn-download" onclick="downloadModpack()">
+                    <i class="fas fa-download"></i> DESCARGAR MODPACK
+                </button>
+                <button class="btn btn-outline" onclick="openModsModal()">
+                    <i class="fas fa-book"></i> GUÍA DE MODS
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="store" class="container section-padding">
+        <h2 class="section-title">EQUÍPATE PARA LA <span class="gradient-text">ARENA</span></h2>
+        
+        <div class="grid">
+            <div class="card">
+                <img src="https://placehold.co/150x150/8a2be2/ffffff?text=E+" alt="Rango" class="product-img">
+                <h3>Rango <span class="text-primary">Entrenador+</span></h3>
+                <p class="price">$4.99</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Prefijo [E+] en chat</li>
+                    <li><i class="fas fa-check"></i> Acceso a /nick</li>
+                    <li><i class="fas fa-check"></i> Sin colas de espera</li>
+                </ul>
+                <button class="btn btn-primary w-100" onclick="addToCart(1, 'Rango Entrenador+', 4.99)">Añadir al Carrito</button>
+            </div>
+
+            <div class="card highlight">
+                <img src="https://placehold.co/150x150/ff4757/ffffff?text=PASS" alt="Pase" class="product-img">
+                <h3>Pase <span class="text-secondary">Competitivo</span></h3>
+                <p class="price">$9.99</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Skins de Cobblemon</li>
+                    <li><i class="fas fa-check"></i> Partículas de Aura</li>
+                    <li><i class="fas fa-check"></i> Títulos exclusivos</li>
+                </ul>
+                <button class="btn btn-secondary w-100" onclick="addToCart(2, 'Pase Competitivo', 9.99)">Añadir al Carrito</button>
+            </div>
+
+            <div class="card">
+                <img src="https://placehold.co/150x150/f1c40f/000000?text=BOX" alt="Cosméticos" class="product-img">
+                <h3>Pack <span style="color:#f1c40f">Cosmético</span></h3>
+                <p class="price">$2.50</p>
+                <ul class="product-features">
+                    <li><i class="fas fa-check"></i> Mochilas y Sombreros 3D</li>
+                    <li><i class="fas fa-check"></i> Estelas de rayo</li>
+                    <li><i class="fas fa-check"></i> 500 Coins estéticas</li>
+                </ul>
+                <button class="btn btn-primary w-100" onclick="addToCart(3, 'Pack Cosmético', 2.50)">Añadir al Carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>TU CARRITO</h3>
+            <button onclick="toggleCart()" class="close-btn">&times;</button>
+        </div>
+        <div id="cart-items-container"></div>
+        
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>TOTAL</span>
+                <span>$<span id="cart-total">0.00</span></span>
+            </div>
+
+            <button class="btn btn-danger w-100" onclick="clearCart()" style="margin-bottom: 10px;">
+                <i class="fas fa-trash-alt"></i> VACIAR CARRITO
+            </button>
+            
+            <button class="btn btn-secondary w-100" onclick="checkout()">
+                FINALIZAR COMPRA
+            </button>
+        </div>
+    </div>
+
+    <div id="modsModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📦 PACK <span class="text-secondary">COBBLEVERSE</span></h2>
+                <button class="close-modal-btn" onclick="closeModsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="mod-section">
+                    <h3>🐾 Contenido Principal</h3>
+                    <ul><li><strong>Cobblemon:</strong> El núcleo. Captura, crianza y combate.</li></ul>
+                </div>
+                <div class="mod-section">
+                    <h3>🧱 Expansiones</h3>
+                    <ul>
+                        <li><strong>Cobblemon Additions:</strong> Contenido extra.</li>
+                        <li><strong>Cobbreeding:</strong> Crianza avanzada.</li>
+                        <li><strong>Cobblemon Legendary:</strong> Legendarios.</li>
+                        <li><strong>Legends & Myths:</strong> Estructuras míticas.</li>
+                        <li><strong>Badges & Trophies:</strong> Medallas y ligas.</li>
+                    </ul>
+                </div>
+                <div class="mod-section">
+                    <h3>🗺️ Utilidades</h3>
+                    <ul>
+                        <li><strong>Better Nether Map:</strong> Mapas del Nether.</li>
+                        <li><strong>Music Delay Remover:</strong> Música sin cortes.</li>
+                        <li><strong>Particular:</strong> Efectos visuales.</li>
+                        <li><strong>TMCraft:</strong> Mejoras visuales.</li>
+                    </ul>
+                </div>
+                <div class="features-box">
+                    <h3 style="color: var(--primary); text-align: center;">🧠 EXPERIENCIA COMPLETA</h3>
+                    <ul class="feature-list">
+                        <li>✨ Todos los 1025 Pokémon</li>
+                        <li>✨ Mega Evolución, Dynamax, Z-Moves</li>
+                        <li>✨ Regiones clásicas (Kanto, Johto, Hoenn, Sinnoh)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <p>Versión 1.0 - Fabric 1.21.1</p>
+                <button class="btn btn-secondary" onclick="closeModsModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG.</p>
+            <p>© 2026 POKEWEA NETWORK</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

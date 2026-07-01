@@ -1,0 +1,31 @@
+{% extends "cuentas/base.html" %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+    <h2>Catalogo de Productos</h2>
+    <p>Lista de productos disponibles en la tienda.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.nombre }}</td>
+                <td>{{ producto.precio }}</td>
+                <td>{{ producto.stock }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No hay productos.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,22 @@
+/* --- LECCIÓN 3 --- */
+
+/* Ejercicio 2: El fondo del cuerpo debe ser "lightblue" */
+body {
+    background-color: lightblue;
+}
+
+/* Ejercicio 3: Los títulos deben ser de color rojo */
+h1, h2, h3 {
+    color: red;
+}
+
+/* Ejercicio 4: Estilos específicos para la imagen */
+.imagen-estilo {
+    /* Ancho de 400 pixeles y alto de 300 pixeles */
+    width: 400px;
+    height: 300px;
+    
+    /* Centrada y con margen automático */
+    display: block; /* Necesario para que margin: auto funcione en imágenes */
+    margin: auto;
+}

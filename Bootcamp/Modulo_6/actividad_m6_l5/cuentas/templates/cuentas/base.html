@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Seguridad Acceso Django{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Roboto","Lucida Grande","DejaVu Sans","Bitstream Vera Sans",Verdana,Arial,sans-serif; background: #f8f8f8; color: #333; font-size: 14px; }
+        #header { background: #417690; color: #ffc; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; height: 40px; }
+        #branding h1 { font-size: 18px; font-weight: 300; }
+        #branding a { color: #f5dd5d; text-decoration: none; }
+        #user-tools { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; }
+        #user-tools a { color: #fff; text-decoration: none; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+        #user-tools a:hover { text-decoration: underline; }
+        #user-tools button { background: none; border: none; color: #fff; cursor: pointer; font-family: inherit; font-size: 12px; padding: 2px 6px; }
+        #user-tools button:hover { text-decoration: underline; }
+        #user-tools .separator { color: #7f9cb5; }
+        .logout-form { display: inline; }
+        .logout-form button { background: none; border: none; color: #fff; cursor: pointer; font-family: inherit; font-size: 12px; padding: 0; }
+        .logout-form button:hover { text-decoration: underline; }
+        #nav { background: #79aec8; padding: 6px 20px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        #nav a { color: #fff; text-decoration: none; font-size: 12px; padding: 4px 6px; border-radius: 3px; }
+        #nav a:hover { background: #609ab6; text-decoration: underline; }
+        #nav .nav-spacer { margin-left: auto; }
+        #container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); min-height: 400px; }
+        #footer { text-align: center; padding: 15px; color: #666; font-size: 11px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; border: 1px solid #eee; text-align: left; font-size: 13px; }
+        th { background: #79aec8; color: #fff; font-weight: normal; }
+        tr:nth-child(even) { background: #f8f8f8; }
+        h2 { color: #417690; font-weight: 300; font-size: 22px; margin-bottom: 15px; }
+        a { color: #447e9b; }
+        input, textarea, select { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-family: inherit; font-size: 13px; }
+        button, .button { background: #79aec8; color: #fff; border: none; padding: 6px 14px; border-radius: 3px; cursor: pointer; font-family: inherit; font-size: 13px; }
+        button:hover, .button:hover { background: #609ab6; }
+        ul { margin-left: 20px; }
+        .mensaje { background: #d4edda; color: #155724; padding: 10px; border-radius: 3px; margin-bottom: 15px; }
+        .error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 3px; margin-bottom: 15px; }
+        .dark-mode { background: #121212; color: #eee; }
+        .dark-mode #header { background: #0a1a2e; }
+        .dark-mode #nav { background: #0f3460; }
+        .dark-mode #container { background: #1e1e1e; box-shadow: 0 1px 3px rgba(0,0,0,0.5); color: #eee; }
+        .dark-mode #footer { color: #888; }
+        .dark-mode h2 { color: #a8d8ea; }
+        .dark-mode a { color: #a8d8ea; }
+        .dark-mode table th { background: #0f3460; }
+        .dark-mode table td { border-color: #333; }
+        .dark-mode tr:nth-child(even) td { background: #252525; }
+        .dark-mode input, .dark-mode textarea, .dark-mode select { background: #333; color: #eee; border-color: #555; }
+        .dark-mode .mensaje { background: #1e3a2f; color: #a8e6cf; }
+        .dark-mode .error { background: #3a1e1e; color: #e6a8a8; }
+        #modo-noche { background: none; border: 1px solid rgba(255,255,255,0.3); color: #fff; cursor: pointer; font-size: 14px; padding: 2px 8px; border-radius: 3px; line-height: 1; }
+        #modo-noche:hover { background: rgba(255,255,255,0.15); text-decoration: none !important; }
+        @media (max-width: 600px) {
+            #header { flex-direction: column; height: auto; gap: 5px; padding: 10px; }
+            #user-tools { flex-wrap: wrap; justify-content: center; }
+            #nav { flex-direction: column; gap: 5px; align-items: flex-start; }
+            #container { margin: 10px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div id="branding">
+            <h1><a href="{% url 'home' %}">Sistema de Autenticacion Django</a></h1>
+        </div>
+        <div id="user-tools">
+            {% if user.is_authenticated %}
+                Bienvenido/a, <strong>{{ user.username }}</strong>
+                <span class="separator">|</span>
+                <button id="modo-noche">🌙</button>
+                <span class="separator">|</span>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesion</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesion</a>
+                <button id="modo-noche" style="margin-left:8px;">🌙</button>
+            {% endif %}
+        </div>
+    </div>
+    <div id="nav">
+        <a href="{% url 'home' %}">Inicio</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            {% if perms.auth.view_user %}
+                <a href="{% url 'admin_dashboard' %}">Admin</a>
+            {% endif %}
+            {% if user.is_staff %}
+                <a href="{% url 'admin:index' %}">Panel Django</a>
+            {% endif %}
+        {% endif %}
+        {% if not user.is_authenticated %}
+            <span class="nav-spacer"></span>
+        {% endif %}
+    </div>
+    <div id="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+    <div id="footer">
+        <p>&copy; 2026 - Seguridad Acceso Django</p>
+    </div>
+    <script>
+        const btn = document.getElementById('modo-noche');
+        if (localStorage.getItem('dark') === '1') {
+            document.body.classList.add('dark-mode');
+            btn.textContent = '☀️';
+        }
+        btn.onclick = () => {
+            document.body.classList.toggle('dark-mode');
+            const oscuro = document.body.classList.contains('dark-mode');
+            btn.textContent = oscuro ? '☀️' : '🌙';
+            localStorage.setItem('dark', oscuro ? '1' : '0');
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "serverInfo": {
+    "name": "PokeCraft Competitivo",
+    "version": "Fabric 1.21.1",
+    "mod": "Cobblemon 1.7.2",
+    "ip": "mc.pokecraft.lat",
+    "discordUrl": "https://discord.gg/ejemplo"
+  },
+  "monetization": [
+    {
+      "id": "rank-trainer",
+      "name": "Rango Entrenador+",
+      "price": "4.99",
+      "features": ["Nick de color", "Acceso a /hat", "Prioridad en fila"]
+    },
+    {
+      "id": "pass-pro",
+      "name": "Pase Competitivo",
+      "price": "9.99",
+      "features": ["Skins mensuales", "Partículas de combate", "Títulos exclusivos"]
+    }
+  ],
+  "faq": [
+    {
+      "q": "¿Es No-Premium?",
+      "a": "Sí, permitimos el ingreso de cuentas no oficiales."
+    },
+    {
+      "q": "¿Hay Pay-to-Win?",
+      "a": "No. No vendemos IVs, EVs ni Pokémon. Solo cosméticos."
+    }
+  ]
+}

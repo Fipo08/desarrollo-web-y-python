@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Tienda Online{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Roboto","Lucida Grande","DejaVu Sans","Bitstream Vera Sans",Verdana,Arial,sans-serif; background: #f8f8f8; color: #333; font-size: 14px; }
+        #header { background: #417690; color: #ffc; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; height: 40px; }
+        #branding h1 { font-size: 18px; font-weight: 300; }
+        #branding a { color: #f5dd5d; text-decoration: none; }
+        #user-tools { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #fff; }
+        #user-tools a { color: #fff; text-decoration: none; padding: 2px 6px; border-radius: 3px; font-size: 12px; }
+        #user-tools a:hover { text-decoration: underline; }
+        #user-tools button { background: none; border: none; color: #fff; cursor: pointer; font-family: inherit; font-size: 12px; padding: 2px 6px; }
+        #user-tools button:hover { text-decoration: underline; }
+        #user-tools .separator { color: #7f9cb5; }
+        .logout-form { display: inline; }
+        .logout-form button { background: none; border: none; color: #fff; cursor: pointer; font-family: inherit; font-size: 12px; padding: 0; }
+        .logout-form button:hover { text-decoration: underline; }
+        #nav { background: #79aec8; padding: 6px 20px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        #nav a { color: #fff; text-decoration: none; font-size: 12px; padding: 4px 6px; border-radius: 3px; }
+        #nav a:hover { background: #609ab6; text-decoration: underline; }
+        #container { max-width: 960px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); min-height: 400px; }
+        #footer { text-align: center; padding: 15px; color: #666; font-size: 11px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; border: 1px solid #eee; text-align: left; font-size: 13px; }
+        th { background: #79aec8; color: #fff; font-weight: normal; }
+        tr:nth-child(even) { background: #f8f8f8; }
+        h2 { color: #417690; font-weight: 300; font-size: 22px; margin-bottom: 15px; }
+        a { color: #447e9b; }
+        input, textarea, select { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-family: inherit; font-size: 13px; }
+        button, .button { background: #79aec8; color: #fff; border: none; padding: 6px 14px; border-radius: 3px; cursor: pointer; font-family: inherit; font-size: 13px; }
+        button:hover, .button:hover { background: #609ab6; }
+        ul { margin-left: 20px; }
+        .mensaje { background: #d4edda; color: #155724; padding: 10px; border-radius: 3px; margin-bottom: 15px; }
+        .error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 3px; margin-bottom: 15px; }
+        @media (max-width: 600px) {
+            #header { flex-direction: column; height: auto; gap: 5px; padding: 10px; }
+            #user-tools { flex-wrap: wrap; justify-content: center; }
+            #nav { flex-direction: column; gap: 5px; align-items: flex-start; }
+            #container { margin: 10px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <div id="branding">
+            <h1><a href="{% url 'home' %}">Tienda Online</a></h1>
+        </div>
+        <div id="user-tools">
+            {% if user.is_authenticated %}
+                Bienvenido/a, <strong>{{ user.username }}</strong>
+                <span class="separator">|</span>
+                <form method="post" action="{% url 'logout' %}" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit">Cerrar sesion</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Iniciar sesion</a>
+                <a href="{% url 'register' %}" style="background:#609ab6;">Registrarse</a>
+            {% endif %}
+        </div>
+    </div>
+    <div id="nav">
+        <a href="{% url 'home' %}">Inicio</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'productos' %}">Productos</a>
+        {% endif %}
+    </div>
+    <div id="container">
+        {% if messages %}
+            {% for msg in messages %}
+            <div class="mensaje">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </div>
+    <div id="footer">
+        <p>&copy; 2026 - Tienda Online</p>
+    </div>
+</body>
+</html>

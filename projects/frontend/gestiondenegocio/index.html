@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de gestión de negocio para almacenes y minimarkets">
+    <title>Gestor de Negocio - Selecta</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/caja-optimizada.css">
+    <link rel="stylesheet" href="css/reportes-optimizados.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#065f46">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="app-title">📦 Selecta</h1>
+                </div>
+                <div class="header-info">
+                    <span class="info-item">💰 Caja: <strong id="cajaActual">CLP 0</strong></span>
+                    <span class="info-item">📅 <strong id="fechaActual"></strong></span>
+                </div>
+                <div class="header-right">
+                    <span class="usuario-info">👤 <strong id="usuarioActual">Usuario</strong></span>
+                    <button class="btn-perfil" onclick="abrirMenuPerfil()" title="Perfil y seguridad">⚙️</button>
+                    <button class="btn-logout" onclick="cerrarSesion()" title="Cerrar sesión">🚪</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Menú de Perfil -->
+        <div id="menuPerfil" class="menu-perfil hidden">
+            <button onclick="abrirCambioPassword()">🔐 Cambiar Contraseña</button>
+            <button onclick="abrirInfoUsuario()">👤 Mi Perfil</button>
+            <button onclick="cerrarSesion()" class="btn-danger">🚪 Cerrar Sesión</button>
+        </div>
+
+        <!-- Modal Cambiar Contraseña -->
+        <div id="modalCambiarPassword" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🔐 Cambiar Contraseña</h3>
+                    <button type="button" class="btn-cerrar">✕</button>
+                </div>
+                <form id="formularioCambioPassword">
+                    <div class="form-group">
+                        <label>Contraseña Actual</label>
+                        <input type="password" id="passwordActual" required placeholder="Ingresa tu contraseña actual">
+                    </div>
+                    <div class="form-group">
+                        <label>Nueva Contraseña</label>
+                        <input type="password" id="passwordNueva" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirmar Nueva Contraseña</label>
+                        <input type="password" id="passwordConfirmar" required placeholder="Repite la nueva contraseña">
+                    </div>
+                    <div id="mensajePassword" class="mensaje-password"></div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" onclick="document.getElementById('modalCambiarPassword').classList.add('hidden'); document.getElementById('formularioCambioPassword').reset();">Cancelar</button>
+                        <button type="submit" class="btn-primary">Actualizar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Información Usuario -->
+        <div id="modalInfoUsuario" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>👤 Mi Perfil</h3>
+                    <button type="button" class="btn-cerrar">✕</button>
+                </div>
+                <div class="info-usuario">
+                    <div class="usuario-item">
+                        <span class="usuario-item-label">Usuario:</span>
+                        <span class="usuario-item-valor" id="usuarioNombre">-</span>
+                    </div>
+                    <div class="usuario-item rol">
+                        <span class="usuario-item-label">Rol:</span>
+                        <span class="usuario-item-valor" id="usuarioRol">-</span>
+                    </div>
+                    <div class="usuario-item">
+                        <span class="usuario-item-label">Desde:</span>
+                        <span class="usuario-item-valor" id="usuarioFecha">-</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="btn-secondary" onclick="document.getElementById('modalInfoUsuario').classList.add('hidden')">Cerrar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App Content -->
+        <div id="main" class="main-app">
+            <!-- Navigation Tabs -->
+            <nav class="nav-tabs">
+                <button class="tab-btn active" data-tab="ventas">🛒 VENTA RÁPIDA</button>
+                <button class="tab-btn" data-tab="productos">📦 PRODUCTOS</button>
+                <button class="tab-btn" data-tab="inventario">📊 INVENTARIO</button>
+                <button class="tab-btn" data-tab="clientes">👥 CLIENTES</button>
+                <button class="tab-btn" data-tab="caja">💵 CAJA</button>
+                <button class="tab-btn" data-tab="reportes">📈 REPORTES</button>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="main-content">
+
+            <!-- 1. VENTA RÁPIDA -->
+            <section id="ventas" class="tab-content active">
+                <div class="section-header">
+                    <h2>🛒 Venta Rápida</h2>
+                    <p>Registra ventas de forma rápida</p>
+                </div>
+
+                <div class="venta-rapida-layout">
+                    <!-- Left: Scanner/Búsqueda + ventas recientes -->
+                    <div class="venta-scanner-column">
+                        <!-- Scanner de código -->
+                        <div class="form-group">
+                            <label>🔍 Escanear o Buscar Producto</label>
+                            <div class="search-wrapper">
+                                <input type="text" id="buscarProducto" placeholder="Escanea código o escribe..." 
+                                       class="input-lg" autofocus>
+                                <div id="listaProductosBusqueda" class="dropdown-list"></div>
+                            </div>
+                            <small class="texto-pequeño" style="margin-top: 8px; display: block; color: #6b7280;">
+                                💡 Presiona Enter o escanea directamente (F1 para enfocar)
+                            </small>
+                        </div>
+
+                        <!-- Ventas recientes -- moved into scanner column -->
+                        <div class="recientes-container">
+                            <h3>Últimas Ventas</h3>
+                            <div id="ventasRecientes" class="lista-reciente"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Carrito -->
+                    <div class="venta-carrito-column">
+                        <div class="carrito-container">
+                            <h3>🛒 Carrito</h3>
+                            
+                            <!-- Items del carrito -->
+                            <div id="carritoItems" class="carrito-items">
+                                <div class="carrito-vacio">
+                                    <p>Escanea productos para agregarlos</p>
+                                </div>
+                            </div>
+
+                            <!-- Resumen del carrito -->
+                            <div class="carrito-resumen">
+                                <div class="resumen-item">
+                                    <span>Subtotal:</span>
+                                    <strong id="carritoSubtotal">CLP 0</strong>
+                                </div>
+                                <div class="resumen-item">
+                                    <span>Items:</span>
+                                    <strong id="carritoCantidad">0</strong>
+                                </div>
+                                <div class="resumen-item highlight">
+                                    <span>TOTAL:</span>
+                                    <strong id="carritoTotal">CLP 0</strong>
+                                </div>
+                            </div>
+
+                            <!-- Botones acorde al nuevo flujo -->
+                            <div class="button-group carrito-botones">
+                                <button id="btnLimpiarCarrito" class="btn-secondary" onclick="limpiarCarrito()" style="display: none;">🗑️ Limpiar</button>
+                                <button id="btnConfirmarVenta" class="btn-primary btn-lg" onclick="completarVenta()" style="display: none;">🧾 Finalizar Venta <small>(F2)</small></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PRODUCTOS -->
+            <section id="productos" class="tab-content">
+                <div class="section-header">
+                    <h2>📦 Gestión de Productos</h2>
+                    <button class="btn-primary" onclick="mostrarFormProducto()">+ Agregar Producto</button>
+                </div>
+
+                <!-- Formulario Producto -->
+                <div id="formProductoContainer" class="form-container hidden">
+                    <h3>Nuevo Producto</h3>
+                    <form onsubmit="guardarProducto(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre *</label>
+                                <input type="text" id="prodNombre" required class="input-lg">
+                            </div>
+                            <div class="form-group">
+                                <label>Código (opcional)</label>
+                                <input type="text" id="prodCodigo" placeholder="000-123" class="input-lg">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Precio Compra *</label>
+                                <input type="number" id="prodPrecioCompra" step="0.01" min="0" required class="input-lg">
+                            </div>
+                            <div class="form-group">
+                                <label>Precio Venta *</label>
+                                <input type="number" id="prodPrecioVenta" step="0.01" min="0" required class="input-lg">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Stock Inicial *</label>
+                                <input type="number" id="prodStock" min="0" required class="input-lg">
+                            </div>
+                            <div class="form-group">
+                                <label>Stock Mínimo (alerta)</label>
+                                <input type="number" id="prodStockMin" value="5" min="0" class="input-lg">
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn-secondary" onclick="ocultarFormProducto()">Cancelar</button>
+                            <button type="submit" class="btn-primary btn-lg">Guardar Producto</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Lista de productos -->
+                <div class="tabla-responsive">
+                    <table class="tabla-inventario tabla-productos">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Código</th>
+                                <th>Stock</th>
+                                <th>Costo</th>
+                                <th>Venta</th>
+                                <th>Ganancia</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTablaProductos"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 3. INVENTARIO -->
+            <section id="inventario" class="tab-content">
+                <div class="section-header">
+                    <h2>📊 Control de Inventario</h2>
+                    <div class="filter-container">
+                        <select id="filtroInventario" class="input-md" onchange="aplicarFiltroInventario()">
+                            <option value="todos">Todos</option>
+                            <option value="bajo">Stock Bajo</option>
+                            <option value="agotado">Agotado</option>
+                        </select>
+                        <button class="btn-secondary btn-sm" style="margin-left:8px;" onclick="descargarInventario()">📥 Descargar</button>
+                    </div>
+                </div>
+
+                <!-- Alertas -->
+                <div id="alertasInventario" class="alertas-container"></div>
+
+                <!-- Tabla de inventario -->
+                <div class="tabla-responsive">
+                    <table class="tabla-inventario">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Código</th>
+                                <th>Stock</th>
+                                <th>Entrada</th>
+                                <th>Mín</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpoTablaInventario"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 4. CLIENTES FIADOS -->
+            <section id="clientes" class="tab-content">
+                <div class="section-header">
+                    <h2>👥 Clientes Fiados</h2>
+                    <button class="btn-primary" onclick="mostrarFormCliente()">+ Nuevo Cliente</button>
+                </div>
+
+                <!-- Formulario Cliente -->
+                <div id="formClienteContainer" class="form-container hidden">
+                    <h3>Nuevo Cliente Fiado</h3>
+                    <form onsubmit="guardarCliente(event)">
+                        <div class="form-group">
+                            <label>Nombre *</label>
+                            <input type="text" id="clienteNombre" required class="input-lg">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono *</label>
+                            <input type="tel" id="clienteTelefono" placeholder="123 456 7890" required class="input-lg">
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección (opcional)</label>
+                            <input type="text" id="clienteDireccion" class="input-lg">
+                        </div>
+                        <div class="button-group">
+                            <button type="button" class="btn-secondary" onclick="ocultarFormCliente()">Cancelar</button>
+                            <button type="submit" class="btn-primary btn-lg">Agregar Cliente</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Lista clientes -->
+                <div id="listaClientes" class="lista-clientes"></div>
+            </section>
+
+            <!-- 5. CAJA -->
+            <section id="caja" class="tab-content">
+                <div class="section-header">
+                    <h2>💵 Control de Caja</h2>
+                </div>
+
+                <!-- CAJA CERRADA STATE -->
+                <div id="estadoCajaSinAbrir" class="caja-status">
+                    <div class="estado-cerrado-container">
+                        <div class="estado-badge cerrado">
+                            <span class="badge-icon">🔒</span>
+                            <span class="badge-text">CAJA CERRADA</span>
+                        </div>
+
+                        <div id="ultimoCierreInfo" class="ultimo-cierre-card">
+                            <!-- mostrado dinámicamente -->
+                        </div>
+
+                        <button class="btn-primary btn-lg" onclick="abrirCajaForm()" style="width:100%; margin-top:24px;">
+                            🔓 Abrir Caja
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CAJA ABIERTA STATE -->
+                <div id="estadoCajaAbierta" class="caja-abierta-container hidden">
+                    <!-- Badge Estado -->
+                    <div class="estado-badge abierta">
+                        <span class="badge-icon pulse">🟢</span>
+                        <span class="badge-text">CAJA ABIERTA</span>
+                    </div>
+
+                    <!-- Top Row: KPIs principales -->
+                    <div class="caja-kpis-grid">
+                        <div class="kpi-card balance">
+                            <span class="kpi-label">Saldo Actual</span>
+                            <div class="kpi-value" id="saldoCajaAbierta">CLP 0</div>
+                            <span class="kpi-sublabel" id="horaAperturaCaja"></span>
+                        </div>
+                        <div class="kpi-card">
+                            <span class="kpi-label">Ventas del Día</span>
+                            <div class="kpi-value" id="ventasDiaAbierta">0</div>
+                            <span class="kpi-sublabel">transacciones</span>
+                        </div>
+                        <div class="kpi-card ingresos">
+                            <span class="kpi-label">Ingresos</span>
+<div class="kpi-value" id="totalIngresos">CLP 0</div>
+                            <div class="kpi-label">Ingresos</div>
+                        </div>
+                        <div class="kpi-box">
+                            <div class="kpi-value" id="totalEgresos">CLP 0</div>
+                        </div>
+                    </div>
+
+                    <!-- Main Grid: Movimientos + Registro -->
+                    <div class="caja-main-grid">
+                        <!-- Left: Movimientos del día -->
+                        <div class="caja-section">
+                            <div class="section-title">
+                                <h3>📋 Movimientos del Día</h3>
+                                <button class="btn-sm" id="btnFiltroMovimientos" onclick="toggleFiltroMovimientos()">🔽 Filtrar</button>
+                            </div>
+
+                            <!-- Filtros (ocultos por defecto) -->
+                            <div id="filtroMovimientos" class="filtro-movimientos hidden">
+                                <button class="filtro-btn active" onclick="filtrarMovimientos('todos')">Todos</button>
+                                <button class="filtro-btn" onclick="filtrarMovimientos('ingreso')">📥 Ingresos</button>
+                                <button class="filtro-btn" onclick="filtrarMovimientos('egreso')">📤 Egresos</button>
+                            </div>
+
+                            <div id="movimientosCaja" class="movimientos-list">
+                                <div class="empty-state">Sin movimientos</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Registro rápido -->
+                        <div class="caja-section">
+                            <div class="section-title">
+                                <h3>➕ Registrar Movimiento</h3>
+                            </div>
+
+                            <form id="formMovimiento" onsubmit="registrarMovimiento(event)" class="movimiento-form-vertical">
+                                <div class="form-group">
+                                    <label>Tipo</label>
+                                    <div class="tipo-toggle">
+                                        <button type="button" class="tipo-btn active" data-tipo="ingreso" onclick="seleccionarTipo(this)">
+                                            📥 Ingreso
+                                        </button>
+                                        <button type="button" class="tipo-btn" data-tipo="egreso" onclick="seleccionarTipo(this)">
+                                            📤 Egreso
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="tipoMovimiento" value="ingreso">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Monto</label>
+                                    <div class="input-with-icon">
+                                        <span class="currency">$</span>
+                                        <input type="number" id="montoMovimiento" placeholder="0.00" step="0.01" min="0" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Concepto</label>
+                                    <input type="text" id="conceptoMovimiento" placeholder="Ej: Compra de suministros" required>
+                                </div>
+
+                                <button type="submit" class="btn-primary btn-block">Registrar Movimiento</button>
+                            </form>
+
+                            <!-- Resumen rápido -->
+                            <div class="resumen-rapido">
+                                <h4>Resumen</h4>
+                                <div class="resumen-item">
+                                    <span>Ingresos:</span>
+<strong class="valor-ingreso" id="resumenIngresos">CLP 0</strong>
+                                    </div>
+                                    <div class="resumen-item egreso">
+                                        <span class="resumen-label">Egresos:</span>
+                                        <strong class="valor-egreso" id="resumenEgresos">CLP 0</strong>
+                                    </div>
+                                    <div class="resumen-item total">
+                                        <span class="resumen-label">Diferencia:</span>
+                                        <strong id="resumenDiferencia">CLP 0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón Cerrar Caja (destacado abajo) -->
+                    <div class="caja-cerrar-section">
+                        <button class="btn-danger btn-lg" id="btnCerrarCaja" onclick="mostrarConfirmacionCierre()" style="width:100%;">
+                            🔐 CERRAR CAJA
+                        </button>
+                        <small class="caja-helper-text">Esta acción no se puede deshacer. Verifica los totales antes.</small>
+                    </div>
+                </div>
+
+                <!-- MODAL Confirmación Cierre -->
+                <div id="modalCierreCaja" class="modal-overlay hidden">
+                    <div class="modal-content modal-warning">
+                        <div class="modal-header">
+                            <h3>🔐 Confirmar Cierre de Caja</h3>
+                            <button type="button" class="btn-cerrar" onclick="cerrarModalCierre()">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <p>Estás a punto de cerrar la caja. Una vez cerrada, no podrás agregar más movimientos.</p>
+                            <div class="resumen-modal">
+                                <div class="resumen-modal-item">
+                                    <span>Saldo Final:</span>
+                                    <strong id="modalSaldoFinal">CLP 0</strong>
+                                </div>
+                                <div class="resumen-modal-item">
+                                    <span>Ventas del Día:</span>
+                                    <strong id="modalVentasDelDia">0</strong>
+                                </div>
+                            </div>
+                            <div class="checkbox-group">
+                                <label class="checkbox">
+                                    <input type="checkbox" id="confirmDetalle" required>
+                                    <span>He verificado que el saldo es correcto</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary" onclick="cerrarModalCierre()">Cancelar</button>
+                            <button type="button" class="btn-danger" onclick="confirmarCierre()" id="btnConfirmarCierre" disabled>
+                                Sí, cerrar caja
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODAL Abrir Caja -->
+                <div id="modalAbrirCaja" class="modal-overlay hidden">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3>🔓 Abrir Caja</h3>
+                            <button type="button" class="btn-cerrar" onclick="cerrarModalAbrir()">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Monto Inicial ($)</label>
+                                <div class="input-with-icon">
+                                    <span class="currency">$</span>
+                                    <input type="number" id="montoInicial" placeholder="0.00" step="0.01" min="0" value="0">
+                                </div>
+                                <small>Dinero con el que empiezas el día (fondo de caja)</small>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn-secondary" onclick="cerrarModalAbrir()">Cancelar</button>
+                            <button type="button" class="btn-primary" onclick="confirmarAbrirCaja()">Abrir Caja</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Histórico de Cierres -->
+                <div class="historico-caja-section">
+                    <h3>📊 Histórico de Cierres</h3>
+                    <div id="historicoCierres" class="historico-list"></div>
+                </div>
+            </section>
+
+            <!-- 6. REPORTES -->
+            <section id="reportes" class="tab-content">
+                <div class="reportes-header">
+                    <div class="reportes-titulo">
+                        <h2>📈 Reportes y Análisis</h2>
+                        <p class="subtitle-texto">Visualiza el rendimiento de tu negocio</p>
+                    </div>
+                    <div class="reportes-acciones">
+                        <button class="btn-primary btn-icon" onclick="descargarReporteExcel()" title="Descargar Excel Mensual">
+                            <span>📥</span> Excel Mensual
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selector de período rápido -->
+                <div class="periodo-selector">
+                    <button class="periodo-btn active" data-periodo="hoy" onclick="cambiarPeriodo('hoy')">
+                        📅 Hoy
+                    </button>
+                    <button class="periodo-btn" data-periodo="semana" onclick="cambiarPeriodo('semana')">
+                        📊 Semana
+                    </button>
+                    <button class="periodo-btn" data-periodo="mes" onclick="cambiarPeriodo('mes')">
+                        📈 Mes
+                    </button>
+                    <button class="periodo-btn" data-periodo="custom" onclick="cambiarPeriodo('custom')">
+                        📋 Personalizado
+                    </button>
+                </div>
+
+                <!-- Rango personalizado (oculto por defecto) -->
+                <div id="rangoCustomReportes" class="rango-custom hidden">
+                    <div class="form-group">
+                        <label>Desde</label>
+                        <input type="date" id="fechaDesdeReporte" class="input-md">
+                    </div>
+                    <div class="form-group">
+                        <label>Hasta</label>
+                        <input type="date" id="fechaHastaReporte" class="input-md" onchange="actualizarReporte()">
+                    </div>
+                </div>
+
+                <!-- Contenedor dinámico de reportes -->
+                <div id="reporteContenedor" class="reporte-contenedor">
+                    <!-- Se llena dinámicamente según el período seleccionado -->
+                </div>
+            </section>
+
+            </main>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <p>Selecta v1.0 | Datos guardados localmente en tu dispositivo</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal para confirmación -->
+    <div id="modalConfirmacion" class="modal hidden">
+        <div class="modal-content">
+            <h3 id="modalTitulo"></h3>
+            <p id="modalMensaje"></p>
+            <div class="button-group">
+                <button class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+                <button class="btn-primary" id="modalConfirmarBtn" onclick="confirmarModal()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Login (se muestra si no hay sesión) -->
+    <div id="pantallaLogin" class="pantalla-login">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-icon">📦</div>
+                <h1>Selecta</h1>
+                <p>Sistema de Gestión de Negocio</p>
+            </div>
+
+            <form id="formularioLogin">
+                <div class="form-group">
+                    <label for="usuarioInput">Usuario</label>
+                    <input 
+                        type="text" 
+                        id="usuarioInput" 
+                        placeholder="Ingresa tu usuario"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="passwordInput" 
+                        placeholder="Ingresa tu contraseña"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn-login">Ingresar</button>
+
+                <div id="mensajeLogin" class="mensaje-login"></div>
+            </form>
+
+            <div class="login-extra">
+                <button class="btn-link" onclick="resetearAdmin()">¿Olvidaste tu contraseña? Restablecer</button>
+            </div>
+
+            <div id="formularioSetup" class="setup-container hidden">
+                <div class="setup-header">
+                    <h3>🆕 Primer inicio</h3>
+                    <p>No hay usuarios registrados. Crea el administrador para empezar.</p>
+                </div>
+                <form id="formularioSetupForm">
+                    <div class="form-group">
+                        <label for="setupNombre">Nombre completo</label>
+                        <input type="text" id="setupNombre" placeholder="Ej: Carlos López" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="setupUsuario">Usuario</label>
+                        <input type="text" id="setupUsuario" placeholder="Ej: admin" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="setupPassword">Contraseña (mín. 6 caracteres)</label>
+                        <input type="password" id="setupPassword" placeholder="Ingresa una contraseña segura" required minlength="6" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn-login">Crear Administrador</button>
+                    <div id="mensajeSetup" class="mensaje-login"></div>
+                </form>
+            </div>
+
+            <div class="login-footer">
+                <p class="texto-pequeño">
+                    Tus datos se guardan solo en tu dispositivo. 100% seguro.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/caja-optimizada.js"></script>
+    <script src="js/reportes-optimizados.js"></script>
+</body>
+</html>

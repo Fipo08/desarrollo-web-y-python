@@ -1,0 +1,29 @@
+{% extends "cuentas/base.html" %}
+
+{% block title %}Panel Admin{% endblock %}
+
+{% block content %}
+    <h2>Panel de Administracion</h2>
+
+    <h3>Usuarios registrados</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Staff</th>
+            <th>Activo</th>
+        </tr>
+        {% for u in usuarios %}
+        <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.is_staff }}</td>
+            <td>{{ u.is_active }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No hay usuarios registrados.</td></tr>
+        {% endfor %}
+    </table>
+{% endblock %}
